@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:db="http://www.mulesoft.org/schema/mule/db"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="common-database-select-sub-flow" doc:id="30efba86-d074-4ffc-8ab7-8c9d114fdad6" >
+		<logger level="INFO" doc:name="start" doc:id="b664b022-7c1d-43c2-8110-c885b4c2a483" message='flow "common-database-select-sub-flow-s" started'/>
+		<db:select doc:name="Select" doc:id="d651c256-84e0-4478-9f1d-3ccc805c7834" config-ref="Database_Config" >
+			<db:sql ><![CDATA[#[payload]]]></db:sql>
+		</db:select>
+		<ee:transform doc:name="response payload" doc:id="d830152c-259d-4255-b58c-341cb221a867">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="end" doc:id="c49144e5-598c-4dac-b881-e4590bd0e55b" message='flow "common-database-select-sub-flow-s" ended'/>
+	</sub-flow>
+	<sub-flow name="common-database-insert-sub-flow" doc:id="f716d046-1bd5-47f3-86a4-27564559d1e3" >
+		<logger level="INFO" doc:name="start" doc:id="c5989812-dd38-4050-8b69-98321a68ce03" message='flow "common-database-insert-sub-flow-s" started' />
+		<db:insert doc:name="Insert" doc:id="457545c9-ff40-4002-b042-7a1a38bfc3fe" config-ref="Database_Config">
+			<db:sql ><![CDATA[#[payload]]]></db:sql>
+		</db:insert>
+		<ee:transform doc:name="response payload" doc:id="0f9dea9e-3f7e-4159-8849-c3fb10796984">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="end" doc:id="c976ae66-3b33-415e-a819-3aee0b61ddd4" message='flow "common-database-insert-sub-flow-s" ended' />
+	</sub-flow>
+</mule>

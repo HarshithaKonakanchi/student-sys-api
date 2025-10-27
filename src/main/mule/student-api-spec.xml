@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd ">
+    
+    <flow name="student-sys-api-main">
+        <http:listener config-ref="orders-sys-api-httpListenerConfig" path="/api/*">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers><![CDATA[#[vars.outboundHeaders default {}]]]></http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body><![CDATA[#[payload]]]></http:body>
+                <http:headers><![CDATA[#[vars.outboundHeaders default {}]]]></http:headers>
+            </http:error-response>
+        </http:listener>
+        <apikit:router config-ref="student-sys-api-config" />
+    </flow>
+    <flow name="post:\courseEnrollment:text\plain:student-sys-api-config" doc:id="86a41da2-377b-4445-9181-d293eb42e8ec">
+		<flow-ref doc:name="course-enrollment-sub-flow" doc:id="db34eef8-662a-48c5-bbd5-b9d7f7a02add" name="course-enrollment-sub-flow"/>
+    </flow>
+    <flow name="post:\courseList:text\plain:student-sys-api-config" doc:id="cdd2d6b1-9c66-41fb-8a97-49eecf5c8822">
+		<flow-ref doc:name="course-list-sub-flow" doc:id="fe50fe99-86fc-4350-9f4c-61285905adb4" name="course-list-sub-flow"/>
+    </flow>
+    <flow name="post:\listOfCoursesEnrolled:text\plain:student-sys-api-config" doc:id="7af1b662-9087-44e7-a992-dedd16df1d57">
+		<flow-ref doc:name="courses-of-student-sub-flow" doc:id="04516385-573e-4008-836a-d5a5e741b5d5" name="courses-of-student-sub-flow"/>
+    </flow>
+    <flow name="post:\listOfStudentsEnrolled:text\plain:student-sys-api-config" doc:id="41c9a1d0-f948-4f66-afe8-7c08703ca0ed">
+		<flow-ref doc:name="students-in-course-sub-flow" doc:id="5acd60c6-b8e6-4bfa-aacc-30f8b424bf47" name="students-in-course-sub-flow"/>
+    </flow>
+    <flow name="post:\studentRegistration:text\plain:student-sys-api-config" doc:id="91ec1790-a420-4f88-a526-a3b852d551f6">
+		<flow-ref doc:name="student-registration-sub-flow" doc:id="62710611-9d4b-4035-b923-5becaace968a" name="student-registration-sub-flow"/>
+    </flow>
+</mule>

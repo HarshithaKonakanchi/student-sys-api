@@ -1,0 +1,8 @@
+%dw 2.0
+
+type auto_7784e97b_b313_4c4c_b840_4252b7ee48fe_Output_Payload = {
+  studentId: String, 
+  courses: Array<{    courseName: String,     courseId: String,     _?: Any  }>, 
+  _?: Any
+}
+

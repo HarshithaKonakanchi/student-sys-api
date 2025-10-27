@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:db="http://www.mulesoft.org/schema/mule/db"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="course-list-sub-flow" doc:id="766378d9-9899-404c-ae8d-dc2e75e72609" >
+		<flow-ref doc:name="common-database-select-sub-flow" doc:id="478ee6d7-124e-47f5-9b9e-c5bff41737d1" name="common-database-select-sub-flow"/>
+	</sub-flow>
+	<sub-flow name="student-registration-sub-flow" doc:id="a949b9de-66d7-4fb8-b493-f577b389e9ee" >
+		<flow-ref doc:name="common-database-insert-sub-flow" doc:id="bb678afd-397e-4613-ac6f-9a35f3fd3b5d" name="common-database-insert-sub-flow"/>
+	</sub-flow>
+	<sub-flow name="course-enrollment-sub-flow" doc:id="23322a84-852c-4501-9fc4-5d07ede51209" >
+		<flow-ref doc:name="common-database-insert-sub-flow" doc:id="d0bc916f-0965-4237-9f01-f19f458f7ff7" name="common-database-insert-sub-flow"/>
+	</sub-flow>
+	<sub-flow name="students-in-course-sub-flow" doc:id="ffa8af96-f237-44b5-bf4d-73147ac32e20" >
+		<flow-ref doc:name="common-database-select-sub-flow" doc:id="17f2a8f1-3f7a-444d-908e-e4212755aa7a" name="common-database-select-sub-flow"/>
+	</sub-flow>
+	<sub-flow name="courses-of-student-sub-flow" doc:id="7784e97b-b313-4c4c-b840-4252b7ee48fe" >
+		<flow-ref doc:name="common-database-select-sub-flow" doc:id="147852c9-c295-48cb-bfb6-1fedd2ea59d7" name="common-database-select-sub-flow"/>
+	</sub-flow>
+</mule>

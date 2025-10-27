@@ -1,0 +1,23 @@
+%dw 2.0
+
+type auto_ffa8af96_f237_44b5_bf4d_73147ac32e20_Input_Attributes = {|
+  clientCertificate?: {|
+    publicKey?: {|  |}, 
+    "type"?: String, 
+    encoded?: Binary
+  |}, 
+  headers: {|  |}, 
+  listenerPath: String, 
+  method: String, 
+  queryParams: {|  |}, 
+  queryString: String, 
+  relativePath: String, 
+  remoteAddress: String, 
+  requestPath: String, 
+  requestUri: String, 
+  scheme: String, 
+  uriParams: {| courseId: String |}, 
+  version: String, 
+  localAddress: String
+|}
+

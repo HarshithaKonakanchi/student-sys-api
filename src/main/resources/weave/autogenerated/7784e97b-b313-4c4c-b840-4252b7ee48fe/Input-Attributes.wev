@@ -1,0 +1,23 @@
+%dw 2.0
+
+type auto_7784e97b_b313_4c4c_b840_4252b7ee48fe_Input_Attributes = {|
+  clientCertificate?: {|
+    publicKey?: {|  |}, 
+    "type"?: String, 
+    encoded?: Binary
+  |}, 
+  headers: {|  |}, 
+  listenerPath: String, 
+  method: String, 
+  queryParams: {|  |}, 
+  queryString: String, 
+  relativePath: String, 
+  remoteAddress: String, 
+  requestPath: String, 
+  requestUri: String, 
+  scheme: String, 
+  uriParams: {| studentId: String |}, 
+  version: String, 
+  localAddress: String
+|}
+
